@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roushan Kumar Sharma | Full Stack, React Native, Electron.js & QA Tester</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Devicon for Official Tech Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#0a0f1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070b19;
+            color: #e2e8f0;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(14, 165, 233, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .badge-glow {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #ffffff;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-[#070b19]/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="font-mono text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-sm font-extrabold">RK</span>
+                <span>Roushan<span class="text-sky-400">.dev</span></span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-sky-400 transition">About</a>
+                <a href="#skills" class="hover:text-sky-400 transition">Skills</a>
+                <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
+                <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
+                <a href="#education" class="hover:text-sky-400 transition">Education</a>
+                <a href="#contact" class="px-4 py-2 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/30 hover:bg-sky-500 hover:text-white transition">Contact</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-sky-400">About</a>
+            <a href="#skills" class="block py-2 text-slate-300 hover:text-sky-400">Skills</a>
+            <a href="#experience" class="block py-2 text-slate-300 hover:text-sky-400">Experience</a>
+            <a href="#projects" class="block py-2 text-slate-300 hover:text-sky-400">Projects</a>
+            <a href="#education" class="block py-2 text-slate-300 hover:text-sky-400">Education</a>
+            <a href="#contact" class="block py-2 text-sky-400 font-semibold">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section with Profile Image + Resume & Cover Letter Download Buttons -->
+    <section id="about" class="pt-32 pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute top-20 left-1/3 -translate-x-1/2 w-[600px] h-[300px] bg-sky-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Intro, Roles & Download Buttons -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs font-mono text-sky-400 mb-6 badge-glow">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Available for Full Stack, Mobile, Desktop &amp; QA Roles • Bengaluru
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+                        Hi, I'm <span class="gradient-text">Roushan Kumar Sharma</span>
+                    </h1>
+                    
+                    <div class="text-xl sm:text-2xl font-mono text-slate-300 mb-6 h-8 flex items-center">
+                        <span id="role-text" class="text-sky-400 font-semibold">Full Stack Developer</span>
+                        <span class="animate-ping ml-1 text-sky-400">|</span>
+                    </div>
+
+                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed mb-8">
+                        Results-oriented <strong class="text-slate-200">Full Stack Developer</strong>, <strong class="text-slate-200">React Native Mobile Developer</strong>, <strong class="text-slate-200">Electron.js Desktop Developer</strong>, and <strong class="text-slate-200">Software QA Tester</strong> with hands-on experience building scalable web, desktop, and mobile apps alongside end-to-end API &amp; regression testing.
+                    </p>
+
+                    <!-- TASK 1: Resume & Cover Letter Download Buttons + Socials -->
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <!-- Download Resume Button -->
+                        <a href="Roushan Kumar Sharma - Resume.pdf" download="Roushan_Kumar_Sharma_Resume.pdf" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+                            <i class="fas fa-file-pdf text-base"></i>
+                            <span>Download Resume</span>
+                        </a>
+
+                        <!-- Download Cover Letter Button (Generates & Downloads Instant Cover Letter + Links to File) -->
+                        <button onclick="downloadCoverLetter()" class="px-5 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-semibold text-sm border border-emerald-500/40 transition flex items-center gap-2 cursor-pointer">
+                            <i class="fas fa-file-arrow-down text-base"></i>
+                            <span>Download Cover Letter</span>
+                        </button>
+
+                        <!-- View Projects Button -->
+                        <a href="#projects" class="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700 transition flex items-center gap-2">
+                            <span>Projects</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+
+                        <!-- Social Links -->
+                        <div class="flex items-center gap-2.5">
+                            <a href="https://linkedin.com/in/roushan-kumar-5961241b1" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-sky-400 border border-slate-700 transition" title="LinkedIn">
+                                <i class="fab fa-linkedin-in text-base"></i>
+                            </a>
+                            <a href="mailto:roushan.sde@gmail.com" class="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-sky-400 border border-slate-700 transition" title="Email">
+                                <i class="fas fa-envelope text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Image Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group w-full max-w-sm">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                        <div class="relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-700/80 shadow-2xl">
+                            <!-- Apni photo ko same folder me 'profile.jpg' naam se save karein -->
+                            <img src="profile.jpg" alt="Roushan Kumar Sharma" class="w-full h-[420px] object-cover object-top">
+                            
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent p-5 pt-12">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-cyan-500/30 text-xs font-mono text-cyan-300">
+                                        <i class="devicon-electron-original text-base text-cyan-400"></i>
+                                        <span>Electron.js</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-emerald-500/30 text-xs font-mono text-emerald-300">
+                                        <i class="fab fa-android text-base text-emerald-400"></i>
+                                        <span>React Native</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-sky-500/30 text-xs font-mono text-sky-300">
+                                        <i class="fas fa-vial text-sm text-sky-400"></i>
+                                        <span>QA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Four Core Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Full Stack Web</div>
+                        <div class="text-xs text-slate-400">React, Node.js, Laravel, SQL</div>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Native Mobile</div>
+                        <div class="text-xs text-slate-400">React Native, Expo, Android</div>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-cyan-500/30 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Electron.js Desktop</div>
+                        <div class="text-xs text-slate-400">Cross-Platform Desktop Apps</div>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Software QA &amp; Testing</div>
+                        <div class="text-xs text-slate-400">API, Regression, Root Cause</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TASK 2: Horizontal Work Experience Timeline (Exact Image Format) -->
+    <section id="experience" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 bg-[#050814]">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-14">
+                <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Career Journey</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Work Experience</h2>
+            </div>
+
+            <!-- Horizontal Timeline Container -->
+            <div class="relative pt-4 overflow-x-auto pb-6">
+                <div class="min-w-[900px] lg:min-w-full">
+                    
+                    <!-- Top Horizontal Line -->
+                    <div class="relative border-t-2 border-slate-200/90 mt-8">
+                        
+                        <!-- Grid of Experience Nodes -->
+                        <div class="grid grid-cols-4 gap-6">
+                            
+                            <!-- Node 1: Simple Vyapar Pvt Ltd -->
+                            <div class="relative pt-0">
+                                <!-- Icon Sitting Above the Horizontal Line -->
+                                <div class="absolute -top-11 left-0 w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-sky-400 shadow-lg">
+                                    <i class="fas fa-bug text-base"></i>
+                                </div>
+                                <!-- Vertical Drop Line -->
+                                <div class="w-[2px] h-20 bg-slate-200/90 ml-4"></div>
+                                <!-- Content Below Vertical Line -->
+                                <div class="mt-4 pr-2">
+                                    <h3 class="text-base font-bold text-white leading-snug">
+                                        Simple Vyapar Pvt Ltd — Technical Support &amp; Application Escalation Engineer <span class="text-sky-400 font-mono text-xs block mt-1">(May 2026 – Dec 2024)</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                                        <strong class="text-slate-300">End-to-End Production Troubleshooting:</strong> Delivered full-lifecycle technical resolution for cross-platform billing users across Android and Web, Diagnosed and resolved local storage (AsyncStorage), data synchronization, and CRUD state anomalies, safeguarding business record integrity and preventing offline-to-online data loss.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Node 2: GoodWorker Internet Pvt Ltd -->
+                            <div class="relative pt-0">
+                                <!-- Icon Sitting Above the Horizontal Line -->
+                                <div class="absolute -top-11 left-0 w-9 h-9 rounded-lg bg-indigo-500/20 border border-indigo-400/50 flex items-center justify-center text-indigo-400 shadow-lg">
+                                    <i class="fas fa-laptop-code text-base"></i>
+                                </div>
+                                <!-- Vertical Drop Line -->
+                                <div class="w-[2px] h-20 bg-slate-200/90 ml-4"></div>
+                                <!-- Content Below Vertical Line -->
+                                <div class="mt-4 pr-2">
+                                    <h3 class="text-base font-bold text-white leading-snug">
+                                        Web Developer - GoodWorker Internet Pvt Ltd <span class="text-indigo-400 font-mono text-xs block mt-1">(Aug 2024 – Oct 2023)</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                                        Engineered and integrated the scalable eKart e-commerce platform using WordPress &amp; WooCommerce. Built custom responsive themes, integrated local payment gateways, webhook callbacks, shipping rule engines, and CRM/ERP inventory connectors.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Node 3: Symmetric Technology Pvt Ltd -->
+                            <div class="relative pt-0">
+                                <!-- Icon Sitting Above the Horizontal Line -->
+                                <div class="absolute -top-11 left-0 w-9 h-9 rounded-lg bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-400 shadow-lg">
+                                    <i class="fas fa-diagram-project text-base"></i>
+                                </div>
+                                <!-- Vertical Drop Line -->
+                                <div class="w-[2px] h-20 bg-slate-200/90 ml-4"></div>
+                                <!-- Content Below Vertical Line -->
+                                <div class="mt-4 pr-2">
+                                    <h3 class="text-base font-bold text-white leading-snug">
+                                        Integration System Engineer - Symmetric Technology <span class="text-purple-400 font-mono text-xs block mt-1">(Aug 2023 – Jan 2022)</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                                        Integrated frontend UIs with backend services and RESTful APIs. Configured JSON/XML payload mappings, JWT/OAuth security tokens, and executed end-to-end integration testing &amp; cross-device API verification.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Node 4: Full Stack, Native & Electron.js Developer -->
+                            <div class="relative pt-0">
+                                <!-- Icon Sitting Above the Horizontal Line -->
+                                <div class="absolute -top-11 left-0 w-9 h-9 rounded-lg bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-400 shadow-lg">
+                                    <i class="devicon-electron-original text-lg"></i>
+                                </div>
+                                <!-- Vertical Drop Line -->
+                                <div class="w-[2px] h-20 bg-slate-200/90 ml-4"></div>
+                                <!-- Content Below Vertical Line -->
+                                <div class="mt-4 pr-2">
+                                    <h3 class="text-base font-bold text-white leading-snug">
+                                        Full Stack, Native &amp; Electron.js Developer <span class="text-cyan-400 font-mono text-xs block mt-1">(Independent &amp; Product Builds)</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                                        Architecting offline-first cross-platform billing apps in React Native &amp; Electron.js alongside full-stack MERN e-commerce platforms with Stripe payments, JWT auth, and automated regression testing.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section with Role Filter -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Tech Stack &amp; Capabilities</span>
+                    <h2 class="text-3xl font-bold text-white mt-1">Technical Expertise</h2>
+                </div>
+                <!-- Role Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="skill-filters">
+                    <button data-filter="all" class="skill-tab tab-active px-4 py-2 rounded-lg text-xs font-semibold border border-slate-700 transition">All Skills</button>
+                    <button data-filter="fullstack" class="skill-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-sky-500/40 transition">Full Stack Web</button>
+                    <button data-filter="native" class="skill-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-sky-500/40 transition">Native Mobile</button>
+                    <button data-filter="desktop" class="skill-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-cyan-500/40 transition">Desktop (Electron.js)</button>
+                    <button data-filter="testing" class="skill-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-sky-500/40 transition">QA &amp; Testing</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+                <!-- Frontend -->
+                <div class="glass-card rounded-2xl p-6 skill-card" data-category="fullstack native desktop">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Frontend Technologies</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">HTML5</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">CSS3 (Flexbox/Grid)</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">TypeScript</span>
+                        <span class="px-3 py-1 rounded-md bg-sky-500/15 text-xs font-mono text-sky-300 border border-sky-500/30">React.js</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">WordPress &amp; WooCommerce</span>
+                    </div>
+                </div>
+
+                <!-- Electron.js Desktop App Development -->
+                <div class="glass-card rounded-2xl p-6 skill-card" data-category="desktop fullstack">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="devicon-electron-original"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Desktop App Dev (Electron.js)</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-cyan-500/15 text-xs font-mono text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
+                            <i class="devicon-electron-original text-sm"></i> Electron.js
+                        </span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">IPC Main &amp; Renderer</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Node.js Native APIs</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Electron Builder</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Auto-Updater</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Windows / macOS / Linux</span>
+                    </div>
+                </div>
+
+                <!-- Mobile & Native -->
+                <div class="glass-card rounded-2xl p-6 skill-card" data-category="native">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Native Mobile Development</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-indigo-500/15 text-xs font-mono text-indigo-300 border border-indigo-500/30">React Native</span>
+                        <span class="px-3 py-1 rounded-md bg-indigo-500/15 text-xs font-mono text-indigo-300 border border-indigo-500/30">Expo</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Context API</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">AsyncStorage</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Offline-First CRUD</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Android &amp; Cross-Platform</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="glass-card rounded-2xl p-6 skill-card" data-category="fullstack desktop">
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Backend &amp; Integrations</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-purple-500/15 text-xs font-mono text-purple-300 border border-purple-500/30">Node.js</span>
+                        <span class="px-3 py-1 rounded-md bg-purple-500/15 text-xs font-mono text-purple-300 border border-purple-500/30">Express.js</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">RESTful APIs</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Laravel</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">PHP</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">JWT / OAuth</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Webhooks &amp; JSON/XML</span>
+                    </div>
+                </div>
+
+                <!-- Software Testing & QA -->
+                <div class="glass-card rounded-2xl p-6 skill-card" data-category="testing">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-vial-circle-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Software Testing &amp; QA</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-emerald-500/15 text-xs font-mono text-emerald-300 border border-emerald-500/30">Manual Testing</span>
+                        <span class="px-3 py-1 rounded-md bg-emerald-500/15 text-xs font-mono text-emerald-300 border border-emerald-500/30">Functional &amp; Regression</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">API Verification</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Cross-Browser Testing</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Cross-Platform Compatibility</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Root Cause Analysis</span>
+                    </div>
+                </div>
+
+                <!-- Databases & Languages -->
+                <div class="glass-card rounded-2xl p-6 skill-card" data-category="fullstack native desktop testing">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Databases, Languages &amp; Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-md bg-amber-500/15 text-xs font-mono text-amber-300 border border-amber-500/30">MySQL</span>
+                        <span class="px-3 py-1 rounded-md bg-amber-500/15 text-xs font-mono text-amber-300 border border-amber-500/30">PostgreSQL</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">MongoDB</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Java &amp; SQL</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">Git &amp; GitHub</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700">VS Code &amp; Figma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12">
+                <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Hands-On Builds</span>
+                <h2 class="text-3xl font-bold text-white mt-1">Featured Projects</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Project 1: Quickinvoice For Billing -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-2 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"></div>
+                        <div class="p-6 sm:p-8">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                                    <i class="fas fa-mobile-alt mr-1.5"></i>Cross-Platform Billing App
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">Offline-First Architecture</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Quickinvoice For Billing</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Built a cross-platform business billing application for managing Parties, Items, and Sales Invoices with dynamic, validated forms and real-time tax/total calculations.
+                            </p>
+                            <div class="space-y-2 mb-6 text-sm text-slate-400">
+                                <div class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-indigo-400 mt-1"></i>
+                                    <span>Implemented global state management using <strong>React Context API</strong>.</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-indigo-400 mt-1"></i>
+                                    <span>Engineered persistent local storage with <strong>AsyncStorage</strong> for reliable offline-first CRUD operations.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-sky-400">React Native</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-cyan-400">Electron.js</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-sky-400">Context API</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-sky-400">AsyncStorage</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Ecommerce For Food -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-2 bg-gradient-to-r from-sky-500 via-purple-500 to-pink-500"></div>
+                        <div class="p-6 sm:p-8">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                    <i class="fas fa-layer-group mr-1.5"></i>Full Stack Web App
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">MERN + Stripe</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Ecommerce For Food</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                End-to-end online food ordering platform featuring a responsive storefront, real-time cart persistence, admin dashboard, and secure payment webhooks.
+                            </p>
+                            <div class="space-y-2 mb-6 text-sm text-slate-400">
+                                <div class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-sky-400 mt-1"></i>
+                                    <span><strong>Frontend:</strong> Responsive food ordering interface &amp; admin dashboard in <strong>React.js</strong> with cart state management, session persistence, and <strong>Stripe</strong> checkout.</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-sky-400 mt-1"></i>
+                                    <span><strong>Backend:</strong> Scalable RESTful APIs with <strong>Node.js &amp; Express</strong>, <strong>JWT</strong> auth, <strong>MongoDB</strong> schemas, and automated order status webhooks.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-emerald-400">React.js</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-emerald-400">Node.js &amp; Express</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-emerald-400">MongoDB</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-emerald-400">JWT &amp; Stripe</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Study Section -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 bg-slate-900/30">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-12">
+                <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Academic Background</span>
+                <h2 class="text-3xl font-bold text-white mt-1">Education &amp; Qualifications</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- B.Tech -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center">
+                            <i class="fas fa-graduation-cap"></i>
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 font-mono text-xs font-semibold">2021</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Bachelor of Technology (B.Tech)</h3>
+                    <p class="text-slate-400 text-sm mb-4">Rajasthan Technical University, Kota</p>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Aggregate Score</span>
+                        <span class="text-sm font-mono font-bold text-emerald-400">75.60%</span>
+                    </div>
+                </div>
+
+                <!-- XIIth -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                            <i class="fas fa-school"></i>
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 font-mono text-xs font-semibold">2015</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Senior Secondary (XIIth)</h3>
+                    <p class="text-slate-400 text-sm mb-4">Bihar School Examination Board (BSEB)</p>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Aggregate Score</span>
+                        <span class="text-sm font-mono font-bold text-emerald-400">74.60%</span>
+                    </div>
+                </div>
+
+                <!-- Xth -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i class="fas fa-book-open"></i>
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 font-mono text-xs font-semibold">2013</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Secondary School (Xth)</h3>
+                    <p class="text-slate-400 text-sm mb-4">Bihar School Examination Board (BSEB)</p>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Aggregate Score</span>
+                        <span class="text-sm font-mono font-bold text-emerald-400">70.00%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 bg-slate-900/40">
+        <div class="max-w-5xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-72 h-72 bg-sky-500/10 blur-[80px] rounded-full pointer-events-none"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Let's Connect</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Ready to build reliable software together?</h2>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+                            Whether you're hiring for a Full Stack Developer, React Native Mobile Developer, Electron.js Desktop Developer, or QA/Test Specialist, feel free to download my documents or reach out directly.
+                        </p>
+
+                        <!-- Quick Document Download Strip inside Contact -->
+                        <div class="flex flex-wrap gap-3 mb-8">
+                            <a href="Roushan Kumar Sharma - Resume.pdf" download="Roushan_Kumar_Sharma_Resume.pdf" class="px-4 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-500/30 text-xs font-mono font-semibold transition flex items-center gap-2">
+                                <i class="fas fa-download"></i> Resume (PDF)
+                            </a>
+                            <button onclick="downloadCoverLetter()" class="px-4 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-white border border-emerald-500/30 text-xs font-mono font-semibold transition flex items-center gap-2 cursor-pointer">
+                                <i class="fas fa-download"></i> Cover Letter
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <a href="mailto:roushan.sde@gmail.com" class="flex items-center gap-4 text-slate-300 hover:text-sky-400 transition group">
+                                <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-sky-500/20 flex items-center justify-center text-sky-400 transition">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500">Email</div>
+                                    <div class="font-mono text-sm font-medium">roushan.sde@gmail.com</div>
+                                </div>
+                            </a>
+
+                            <a href="tel:+917375079122" class="flex items-center gap-4 text-slate-300 hover:text-sky-400 transition group">
+                                <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-sky-500/20 flex items-center justify-center text-sky-400 transition">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500">Phone</div>
+                                    <div class="font-mono text-sm font-medium">+91 7375079122</div>
+                                </div>
+                            </a>
+
+                            <a href="https://linkedin.com/in/roushan-kumar-5961241b1" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-slate-300 hover:text-sky-400 transition group">
+                                <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-sky-500/20 flex items-center justify-center text-sky-400 transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500">LinkedIn</div>
+                                    <div class="font-mono text-sm font-medium">linkedin.com/in/roushan-kumar-5961241b1</div>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4 text-slate-300">
+                                <div class="w-11 h-11 rounded-xl bg-slate-800 flex items-center justify-center text-sky-400">
+                                    <i class="fas fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500">Location</div>
+                                    <div class="text-sm font-medium">Central Silk Board, Bangalore, Karnataka - 560068</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Quick Message Form -->
+                    <form id="contact-form" class="bg-slate-950/60 p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-4">
+                        <h3 class="text-lg font-bold text-white mb-2">Send a Direct Message</h3>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+                            <input type="text" id="sender-name" required placeholder="Recruiter / Hiring Manager" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1.5">Role Opportunity</label>
+                            <select id="role-select" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500">
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="React Native / Mobile Developer">React Native / Mobile Developer</option>
+                                <option value="Electron.js Desktop Developer">Electron.js Desktop Developer</option>
+                                <option value="Software Tester / QA Engineer">Software Tester / QA Engineer</option>
+                                <option value="Integration System Engineer">Integration System Engineer</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
+                            <textarea id="sender-msg" rows="3" required placeholder="Hi Roushan, we'd love to discuss an opportunity..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition">
+                            Compose Email <i class="fas fa-paper-plane ml-1.5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-slate-800/80 text-center text-xs text-slate-500 font-mono">
+        <p>© 2026 Roushan Kumar Sharma • Full Stack | React Native | Electron.js | Software Tester</p>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Dynamic Role Rotator in Hero Section
+        const roles = [
+            "Full Stack Developer",
+            "React Native Mobile Developer",
+            "Electron.js Desktop Developer",
+            "Software QA & API Tester",
+            "Integration System Engineer"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const roleEl = document.getElementById('role-text');
+
+        function typeRole() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                roleEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                roleEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 85;
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 300;
+            }
+            setTimeout(typeRole, speed);
+        }
+        typeRole();
+
+        // 3. Skill Filter Tabs
+        const filterBtns = document.querySelectorAll('.skill-tab');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('bg-slate-800/70', 'text-slate-300');
+                });
+                btn.classList.add('tab-active');
+                btn.classList.remove('bg-slate-800/70', 'text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                skillCards.forEach(card => {
+                    const categories = card.getAttribute('data-category');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Instant Cover Letter Generator & Downloader
+        function downloadCoverLetter() {
+            const coverLetterText = `Roushan Kumar Sharma
+Central Silk Board, Bangalore, Karnataka - 560068
+Phone: +91 7375079122 | Email: roushan.sde@gmail.com
+LinkedIn: linkedin.com/in/roushan-kumar-5961241b1
+
+Date: November 2026
+
+Subject: Application for Full Stack / React Native / Electron.js / QA Engineer Role
+
+Dear Hiring Manager,
+
+I am writing to express my strong interest in joining your engineering team. With hands-on industry experience across Full Stack Web Development, Cross-Platform Mobile & Desktop Development (React Native & Electron.js), System Integrations, and Software Quality Assurance, I bring a versatile, end-to-end engineering mindset to building reliable software products.
+
+In my recent roles at Simple Vyapar Pvt Ltd, GoodWorker Internet Pvt Ltd, and Symmetric Technology Pvt Ltd, I have:
+- Built and maintained cross-platform business billing and e-commerce workflows using React.js, React Native, Electron.js, Node.js, Express, PHP/Laravel, and SQL/NoSQL databases.
+- Integrated RESTful APIs, JWT/OAuth authentication, payment gateways, and automated webhook callbacks.
+- Executed rigorous functional, regression, and API testing with root-cause debugging across Android, Desktop, and Web environments to prevent data loss and ensure seamless UX.
+
+I hold a B.Tech degree from Rajasthan Technical University, Kota (75.60%) and am immediately available to contribute to impactful projects in a collaborative environment.
+
+Thank you for your time and consideration. I look forward to discussing how my technical skills align with your team's goals.
+
+Sincerely,
+Roushan Kumar Sharma`;
+
+            const blob = new Blob([coverLetterText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Roushan_Kumar_Sharma_Cover_Letter.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 5. Direct Mailto Composer
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value;
+            const role = document.getElementById('role-select').value;
+            const msg = document.getElementById('sender-msg').value;
+            const subject = encodeURIComponent(`Opportunity: ${role} - From ${name}`);
+            const body = encodeURIComponent(`Hi Roushan,\n\n${msg}\n\nBest regards,\n${name}`);
+            window.location.href = `mailto:roushan.sde@gmail.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>
